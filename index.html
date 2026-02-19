@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Click Speed Lab</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <h1>Click Speed Lab</h1>
+      <p class="subtitle">Measure your reaction + rhythm. Click the pad or press the space bar.</p>
+
+      <section class="stats" aria-live="polite">
+        <div class="stat-card">
+          <span class="label">Session status</span>
+          <span id="sessionStatus" class="value">Waiting to start</span>
+        </div>
+        <div class="stat-card">
+          <span class="label">Clicks</span>
+          <span id="clickCount" class="value">0</span>
+        </div>
+        <div class="stat-card">
+          <span class="label">CPS (current)</span>
+          <span id="currentCps" class="value">0.00</span>
+        </div>
+        <div class="stat-card">
+          <span class="label">CPS (best burst)</span>
+          <span id="peakCps" class="value">0.00</span>
+        </div>
+        <div class="stat-card">
+          <span class="label">Avg response time</span>
+          <span id="avgResponse" class="value">0 ms</span>
+        </div>
+        <div class="stat-card">
+          <span class="label">Fastest click gap</span>
+          <span id="fastestGap" class="value">—</span>
+        </div>
+        <div class="stat-card">
+          <span class="label">Slowest click gap</span>
+          <span id="slowestGap" class="value">—</span>
+        </div>
+      </section>
+
+      <button id="clickPad" class="click-pad" type="button" aria-label="Click speed pad">
+        Click me fast
+      </button>
+
+      <section class="controls">
+        <label class="field">
+          Auto-stop after inactivity
+          <select id="idleTimeout">
+            <option value="1000">1 second</option>
+            <option value="1500" selected>1.5 seconds</option>
+            <option value="2000">2 seconds</option>
+            <option value="3000">3 seconds</option>
+          </select>
+        </label>
+        <button id="resetBtn" type="button">Reset session</button>
+      </section>
+
+      <section class="history" aria-live="polite">
+        <h2>Recent sessions</h2>
+        <ol id="sessionHistory"></ol>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
